@@ -25,7 +25,7 @@ import (
 const (
 	productModule           = "github.com/sessionbus/pi-omp"
 	sdkModule               = "github.com/antst/sessionbus/bus/sdk/go"
-	commonVersion           = "github.com/sessionbus/peer-common v0.0.0-20261226115834-39758a00aa73"
+	commonVersion           = "github.com/sessionbus/peer-common v0.0.0-20261226133025-a2f50ba45947"
 	citationCount           = 116
 	citationReachabilitySHA = "70a0acc5246af380d8fb221bdd9e1ab8e6b8afa3a48e51c0c99ca58adb6a4550"
 	factsHeader             = "> Historical source note: citations to pre-split Sessionbus paths resolve in\n> the Forgejo `ai/sessionbus` repository through its `legacy-*` branches.\n> Citations to product source resolve in the external repository and full\n> commit recorded by the split archive manifest. Host evidence paths are\n> immutable external artifacts, not repository paths."

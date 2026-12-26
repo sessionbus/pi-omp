@@ -4,6 +4,6 @@ go 1.24
 
 require (
 	github.com/antst/sessionbus/bus/sdk/go v0.5.17-0.20261226121051-2bd87143bc51
-	github.com/sessionbus/peer-common v0.0.0-20261226115834-39758a00aa73
+	github.com/sessionbus/peer-common v0.0.0-20261226133025-a2f50ba45947
 	golang.org/x/sys v0.30.0
 )
