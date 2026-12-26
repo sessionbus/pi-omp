@@ -66,7 +66,7 @@ func TestRepositoryBoundary(t *testing.T) {
 
 func TestModuleAndImportBoundary(t *testing.T) {
 	module := read(t, "go.mod")
-	for _, expected := range []string{"module " + productModule + "\n", sdkModule + " v0.5.17-0.20261226115629-3fc8749e6f2a\n", commonVersion} {
+	for _, expected := range []string{"module " + productModule + "\n", sdkModule + " v0.5.17-0.20261226121051-2bd87143bc51\n", commonVersion} {
 		if !bytes.Contains(module, []byte(expected)) {
 			t.Errorf("go.mod lacks %q", expected)
 		}
