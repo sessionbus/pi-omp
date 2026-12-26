@@ -228,7 +228,7 @@ test("lane handshake and ordered witnesses retain native ownership", async () =>
   createPiExtension({ launch: launch("lane"), connect: owner.connect })(native.pi);
   assert.equal(native.pi.tool.name, toolName);
   assert.deepEqual(native.pi.tool.parameters.properties.action.enum, [
-    "list", "send", "spawn", "describe", "trace", "run", "start", "wait", "status", "interrupt", "close", "forget", "ack",
+    "list", "send", "spawn", "describe", "models", "trace", "run", "start", "wait", "status", "interrupt", "close", "forget", "ack",
     "transfer.offer", "transfer.request", "transfer.accept", "transfer.cancel", "transfer.status",
   ]);
 

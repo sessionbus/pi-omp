@@ -33,3 +33,9 @@ scripts/package-product omp ./dist
 Building requires Go 1.24 or newer. Node 24 and npm run the native-extension tests and assemble the archive with the exact published `@sessionbus/kit` tarball recorded in each product lockfile. The target installation performs no npm operation. Shared Go support is pinned to the reviewed `peer-common` module in `go.mod`/`go.sum`. Archives target Linux and macOS on amd64 and arm64. The Pi and OMP peers are preview integrations even when packaged with a stable release.
 
 `pi-peer --version` and `omp-peer --version` report the peer release and source revision without invoking native Pi or OMP. Native versions are recorded as test provenance, not pinned by this extraction.
+
+## Lane model discovery
+
+Use the Sessionbus `models` action with `product` and optional `host`
+to get the model IDs for a fresh lane. If the returned state is `available`,
+pass a returned ID unchanged as `open.model` when spawning on that host.

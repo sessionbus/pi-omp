@@ -25,7 +25,7 @@ import (
 const (
 	productModule           = "github.com/sessionbus/pi-omp"
 	sdkModule               = "github.com/antst/sessionbus/bus/sdk/go"
-	commonVersion           = "github.com/sessionbus/peer-common v0.0.0-20261112004236-db8f85d47fbc"
+	commonVersion           = "github.com/sessionbus/peer-common v0.0.0-20261226115834-39758a00aa73"
 	citationCount           = 116
 	citationReachabilitySHA = "70a0acc5246af380d8fb221bdd9e1ab8e6b8afa3a48e51c0c99ca58adb6a4550"
 	factsHeader             = "> Historical source note: citations to pre-split Sessionbus paths resolve in\n> the Forgejo `ai/sessionbus` repository through its `legacy-*` branches.\n> Citations to product source resolve in the external repository and full\n> commit recorded by the split archive manifest. Host evidence paths are\n> immutable external artifacts, not repository paths."
@@ -66,7 +66,7 @@ func TestRepositoryBoundary(t *testing.T) {
 
 func TestModuleAndImportBoundary(t *testing.T) {
 	module := read(t, "go.mod")
-	for _, expected := range []string{"module " + productModule + "\n", sdkModule + " v0.5.16\n", commonVersion} {
+	for _, expected := range []string{"module " + productModule + "\n", sdkModule + " v0.5.17-0.20261226115629-3fc8749e6f2a\n", commonVersion} {
 		if !bytes.Contains(module, []byte(expected)) {
 			t.Errorf("go.mod lacks %q", expected)
 		}
