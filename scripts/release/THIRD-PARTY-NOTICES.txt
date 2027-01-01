@@ -1,4 +1,4 @@
-github.com/antst/sessionbus/bus/sdk/go v0.5.17-0.20261226121051-2bd87143bc51
+github.com/antst/sessionbus/bus/sdk/go v0.5.17
 ===================================================
 
 MIT License
@@ -24,7 +24,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-@sessionbus/kit 0.5.16
+@sessionbus/kit 0.5.17
 ======================
 
 MIT License
@@ -82,7 +82,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-github.com/sessionbus/peer-common v0.0.0-20261226133025-a2f50ba45947
+github.com/sessionbus/peer-common v0.0.0-20270101184739-3aae6fca0f6f
 ============================================================================
 
 MIT License
