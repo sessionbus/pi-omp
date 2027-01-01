@@ -38,13 +38,18 @@ One OMP process has at most 64 concurrent Sessionbus sessions: its primary
 session and up to 63 native Task children. Further Task children run without
 Sessionbus.
 
-Pressing Escape while OMP shows its working animation returns a steered peer
-message that OMP had not read yet to your editor, as if you had typed it. It
-is neither sent nor written to the session history unless you submit it, and
-its receipt stays `injected`. Other stops of a task, such as Escape while no
-animation shows, leave the message in OMP's queue, and OMP delivers it in a
-new turn after the stop. This is an open defect, to be fixed with the planned
-rework of the OMP integration.
+On older OMP builds, pressing Escape while the working animation showed could
+return an unread steered peer message to the editor as if you had typed it.
+The message entered session history only if you submitted it, and its receipt
+stayed `injected`. Other stops could leave pending input for a new turn.
+
+OMP 19.9.1 records visible extension messages from its interrupt queue in
+native history. On Linux, a managed interactive peer received one message
+while a foreground command was running, then Escape aborted the command.
+Native history contained one `sessionbus-delivery` entry for the message, and
+the next human prompt correctly recalled its marker. Native also produced
+assistant entries before that prompt, so the check does not establish that
+Escape suppresses follow-up work. [Native interrupt test](https://github.com/can1357/oh-my-pi/blob/v19.9.1/packages/coding-agent/test/agent-session-interrupt-queued-messages.test.ts)
 
 Daemon-owned lanes are selected by the Sessionbus launch token and accept no
 command-line arguments. The lane exposes the standard Sessionbus tool from the
@@ -107,7 +112,7 @@ Interactive sessions and managed lanes expose `transfer.offer`,
 `transfer.request`, `transfer.accept`, `transfer.cancel` and `transfer.status`
 through the existing Sessionbus tool. Transfers require Sessionbus v0.5.14
 on the participating hosts and a transfer-capable recipient. The Go SDK and
-bundled JavaScript kit are pinned to v0.5.16. The clearer unknown-transfer status refusal requires a local v0.5.16 daemon; older daemons retain the legacy refusal.
+bundled JavaScript kit are pinned to v0.5.17. The clearer unknown-transfer status refusal requires a local v0.5.16 daemon; older daemons retain the legacy refusal.
 
 Local `source` and `destination` paths are relative to the native session's
 working directory. Absolute paths stay absolute; a relative path is refused

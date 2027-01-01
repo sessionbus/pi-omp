@@ -579,6 +579,8 @@ test("direct owner uses the actual kit for hello, delivery, and Caller action", 
   const socket = path.join(directory, "bus.sock");
   const connected = deferred();
   const eagerDelivery = deferred();
+  const query = { product: "fixture-worker", host: "test-host" };
+  const catalog = { ...query, state: "available", models: ["provider/selected-model"] };
   let daemon;
   let helloCount = 0;
   const methods = [];
@@ -587,7 +589,7 @@ test("direct owner uses the actual kit for hello, delivery, and Caller action", 
       methods.push(request.method);
       if (request.method === "session.hello") {
         helloCount++;
-        await daemon.result(request, {});
+        await daemon.result(request, { capabilities: ["lane-models/1"] });
         if (helloCount === 1) eagerDelivery.resolve(await daemon.call("message.deliver", inbound("eager-message")));
         return;
       }
@@ -596,6 +598,10 @@ test("direct owner uses the actual kit for hello, delivery, and Caller action", 
         session_id: "child@local",
         policy: { persistent: false, auto_close_ms: 60000, notify: true, trace: "events" },
       });
+      if (request.method === "lane.models") {
+        assert.deepEqual(request.params, query);
+        return daemon.result(request, catalog);
+      }
       return daemon.error(request, -32600);
     });
     connected.resolve();
@@ -628,6 +634,9 @@ test("direct owner uses the actual kit for hello, delivery, and Caller action", 
   assert.deepEqual(await owner.call("tool.call", {
     session_id: "actual-native", call_id: "actual-call", action: "list", arguments: {},
   }), { session_id: "actual-native", call_id: "actual-call", result: { sessions: [] } });
+  assert.deepEqual(await owner.call("tool.call", {
+    session_id: "actual-native", call_id: "models-call", action: "models", arguments: query,
+  }), { session_id: "actual-native", call_id: "models-call", result: catalog });
   assert.deepEqual((await owner.call("tool.call", {
     session_id: "actual-native", call_id: "spawn-call", action: "spawn",
     arguments: { name: "child", product: "fixture-worker", open: {} },
@@ -640,7 +649,7 @@ test("direct owner uses the actual kit for hello, delivery, and Caller action", 
   await owner.call("session_end", { topology: "interactive", session_id: "actual-native", reason: "new" });
   nativeID = "actual-replacement";
   await ready(owner, "actual-replacement", "Actual");
-  assert.deepEqual(methods, ["session.hello", "session.list", "lane.spawn", "session.hello"]);
+  assert.deepEqual(methods, ["session.hello", "session.list", "lane.models", "lane.spawn", "session.hello"]);
   await owner.close();
 });
 
